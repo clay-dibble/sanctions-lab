@@ -18,3 +18,10 @@ ru,en,definition,source
 обстоятельство, circumstance, used like under any circumstances, https://istories.media/stories/2026/12/02/rossiiskie-vlasti-pugayut-chto-nato-mozhet-vzyat-v-blokadu-kaliningrad-eto-realnaya-ugroza/
 снабжение, supply, goods necessary for sustaining existence, https://istories.media/stories/2026/12/02/rossiiskie-vlasti-pugayut-chto-nato-mozhet-vzyat-v-blokadu-kaliningrad-eto-realnaya-ugroza/
 разведка,intelligence services, government organization responsbile for generating intelligence,https://istories.media/stories/2026/12/02/rossiiskie-vlasti-pugayut-chto-nato-mozhet-vzyat-v-blokadu-kaliningrad-eto-realnaya-ugroza/
+ООО (общество с ограниченной ответственностью), LLC (limited liability company), Most common Russian company form; owners risk only their contribution; a frequent shell-company vehicle, Civil Code of the Russian Federation (ГК РФ) / nalog.ru
+АО (акционерное общество), JSC (joint-stock company), Company owned through shares; non-public by default; replaced ЗАО/ОАО after the 2014 reform, Civil Code of the Russian Federation (ГК РФ)
+ПАО (публичное акционерное общество), PJSC (public joint-stock company), Joint-stock company whose shares can trade publicly; e.g. ПАО Сбербанк, Civil Code of the Russian Federation (ГК РФ)
+ИП (индивидуальный предприниматель), sole proprietor; individual entrepreneur, A person registered to do business; not a legal entity; listed in ЕГРИП not ЕГРЮЛ, nalog.ru
+ЕГРЮЛ (Единый государственный реестр юридических лиц), Unified State Register of Legal Entities, Company register kept by the Federal Tax Service (ФНС); shows founders; director and address, egrul.nalog.ru
+ИНН (идентификационный номер налогоплательщика), INN (taxpayer identification number), Tax ID: 10 digits for companies; 12 for individuals and ИП; appears in OFAC SDN remarks as Tax ID No., nalog.ru
+ОГРН (основной государственный регистрационный номер), OGRN (primary state registration number), 13-digit company registration number from ЕГРЮЛ (ИП get a 15-digit ОГРНИП); appears in SDN remarks as Registration Number, nalog.ru
