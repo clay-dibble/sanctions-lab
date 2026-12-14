@@ -10,6 +10,18 @@ group by programs
 order by counts DESC
 limit 10;
 
+-- Query 2 as CTE
+with unnested as (
+select unnest(string_to_array(program, '] [')) as programs
+from sdn
+)
+select programs, count(programs)
+as counts
+from unnested
+group by programs
+order by counts desc
+limit 10;
+
 -- Query 3: finding all sdns related to russia
 
 select COUNT(*)
@@ -32,6 +44,20 @@ on sdn.ent_num = alt.ent_num
 group by sdn.ent_num, sdn.sdn_name
 order by counts desc
 limit 10;
+
+-- Query 4 as CTE
+with alts as (
+	select ent_num, count(alt_num) as counts
+	from alt
+	group by ent_num
+)
+select sdn.ent_num, sdn.sdn_name, alts.counts
+from sdn
+inner join alts
+on sdn.ent_num = alts.ent_num
+order by alts.counts desc
+limit 10;
+
 
 -- 10923 and 7149 appear as revival of islamic heritage society, checking remarks
 select sdn_name, program, remarks from sdn where ent_num in (10923, 7149);
@@ -66,6 +92,15 @@ where alt.ent_num is null;
 
 select coalesce(vess_flag, 'Missing Data') as flag, COUNT(*) as counts  from sdn 
 where sdn_type = 'vessel'
+group by flag
+order by counts desc;
+
+--AS CTE
+with vessels as (
+select * from sdn
+where sdn_type = 'vessel'
+)
+select coalesce(vess_flag, 'Missing Data') as flag, Count(*) as counts from vessels
 group by flag
 order by counts desc;
 
