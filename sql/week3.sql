@@ -46,3 +46,24 @@ group by sdn_type, total, russia_related;
 -- Entities are the largest type sanctioned, followed by individuals.
 -- 379 rows were added from before as this count takes into account sanctions pertaining
 -- to conflicts in Ukraine since 2014
+
+
+-- Practice pulling strings with regex
+
+-- creating DOB column
+with dates as (select sdn_name, (regexp_match(remarks, 'DOB ([^;]+)'))[1] as dob from sdn
+where sdn_type = 'individual')
+select sdn_name, (regexp_match(dob, '\d{4}'))[1] as years from dates
+where dob is not null
+order by years DESC
+limit 10;
+
+-- querying Nationalities from remarks
+with people as (select sdn_name, (regexp_match(remarks, 'nationality ([^;]+)'))[1] as nationality,
+(regexp_match(remarks, 'citizen ([^;]+)'))[1] as citizen,
+remarks from sdn
+where sdn_type = 'individual')
+select sdn_name, nationality, citizen, coalesce(nationality, citizen) as combined from people;
+
+-- 1417 individuals have neither nationality or citizen, however dropping them loses information, so it
+-- is important not to filter them out.
