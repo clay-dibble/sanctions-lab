@@ -24,9 +24,9 @@ order by russia_related;
 
 -- including Ukraine has added 379 sdns (which to
 -- be honest might need to be screened to make
--- sure they are are connected with the ukraine war)
+-- sure they are connected with the ukraine war)
 
---percentage of russian_rlated per sdn_type
+--percentage of russian_related per sdn_type
 with totals as (select coalesce(sdn_type, 'entity') as sdn_type,
 sum(case 
 	when program ilike '%RUSSIA%'
